@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="VORTEX OFFROAD - tarayıcıda oynanan 3D arazi sürüş oyunu">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vortex Offroad">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});</script>
 <title>VORTEX OFFROAD</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#fff;font-family:system-ui,Arial}
@@ -26,7 +36,7 @@ canvas{display:block;position:fixed;inset:0;z-index:0;touch-action:none}#hud{pos
 body.menu #menu{display:flex;align-items:center;padding-left:6vw;background:linear-gradient(90deg,#0a1218dd 0%,#0a121855 45%,transparent 70%)}
 body.garage #garage{display:block}
 body:not(.play) #hud,body:not(.play) #driveModes{display:none}
-.reward-ad{position:fixed;top:14px;right:14px;z-index:40;pointer-events:auto;display:block;width:250px;min-height:46px;margin:0;border:1px solid #ffe08a;border-radius:13px;background:linear-gradient(135deg,#e2a51b,#9c5e08);color:#fff;font-size:13px;font-weight:900;letter-spacing:.5px;box-shadow:0 5px 18px #0009,0 0 14px #e5a51b44;text-shadow:0 1px 2px #523000;touch-action:manipulation}.reward-ad:active{transform:scale(.97)}.reward-ad small{display:block;font-size:10px;opacity:.9;margin-top:2px}.logo{font-weight:900;font-size:clamp(26px,5.2vw,48px);letter-spacing:5px;text-shadow:0 3px 14px #000;line-height:1}.logo span{color:#7ed5df}
+.logo{font-weight:900;font-size:clamp(26px,5.2vw,48px);letter-spacing:5px;text-shadow:0 3px 14px #000;line-height:1}.logo span{color:#7ed5df}
 .sub{margin:8px 0 20px;font-size:12px;letter-spacing:2px;opacity:.85}
 .big{pointer-events:auto;display:block;width:220px;height:54px;margin:0 0 12px;border:1px solid #c8f3ffaa;border-radius:14px;background:#2f8190dd;color:#fff;font-size:18px;font-weight:900;letter-spacing:3px;box-shadow:0 6px 18px #0009;touch-action:manipulation}
 .big.alt{background:#142b35cc}.big:active{transform:scale(.97)}
@@ -91,7 +101,6 @@ body.garage #wallet{left:14px;top:12px;transform:none;flex-direction:column;gap:
 <div id="portraitHint">OYUN YATAY MOD İÇİN TASARLANDI<br><br>TELEFONU YATAY ÇEVİR</div>
 
 <div id="menu"><div>
- <button class="reward-ad" id="rewardAdBtn">▶ İZLE • 1000 ALTIN KAZAN<small>ÖDÜLLÜ REKLAM</small></button>
  <div class="logo">VORTEX<br><span>OFFROAD</span></div>
  <div class="sub" id="menuCar"></div>
  <button class="big" id="btnStart">BAŞLA</button>
@@ -811,24 +820,6 @@ addEventListener('visibilitychange',()=>{if(document.hidden)flush();});addEventL
 const fmt=n=>Math.floor(n).toLocaleString('tr-TR');
 function updateWallet(){$('#goldV').textContent=fmt(save.gold);$('#diaV').textContent=fmt(save.diamond);}
 function toast(h){const d=document.createElement('div');d.className='toast';d.innerHTML=h;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),2500);}
-// Ödül, yalnızca Android reklam SDK'sı reklamın tamamlandığını doğruladığında verilir.
-let rewardAdPending=false;
-window.onRewardedAdCompleted=()=>{
- if(!rewardAdPending)return;
- rewardAdPending=false;
- save.gold+=1000;dirty=true;updateWallet();flush();sfx.ok();
- toast(`${ICO.c} +1.000 ALTIN KAZANDIN!`);
-};
-$('#rewardAdBtn').onclick=()=>{
- if(rewardAdPending)return;
- const bridge=window.Android;
- if(bridge&&typeof bridge.showRewardedAd==='function'){
-  rewardAdPending=true;
-  try{bridge.showRewardedAd();}catch(e){rewardAdPending=false;toast('REKLAM AÇILAMADI, TEKRAR DENE');}
- }else{
-  toast('ÖDÜLLÜ REKLAM ANDROID SÜRÜMÜNDE ETKİNLEŞTİRİLECEK');
- }
-};
 const ICO={c:'<span class="ic c"></span>',g:'<span class="ic g"></span>'};
 // ses
 let sCtx=null;
