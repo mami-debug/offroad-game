@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "VORTEX OFFROAD",
+  "short_name": "Vortex",
+  "description": "Tarayıcıda oynanan 3D arazi sürüş oyunu: nehir, köprü, tepeler, 5 farklı araç, altın ve elmas toplama, görevler.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#101820",
+  "theme_color": "#101820",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "screenshots": [
+    {"src": "screenshots/shot1.png", "sizes": "900x420", "type": "image/png", "form_factor": "wide", "label": "Tepelerde elmas topla"},
+    {"src": "screenshots/shot2.png", "sizes": "900x420", "type": "image/png", "form_factor": "wide", "label": "Garaj ve araç satın alma"}
+  ]
+}
