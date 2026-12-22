@@ -1,42 +1,40 @@
 {
-  "id": "./",
-  "name": "VORTEX OFFROAD",
-  "short_name": "Vortex",
-  "description": "Tarayıcıda oynanan 3D arazi sürüş oyunu: nehir, köprü, tepeler, 5 farklı araç, altın ve elmas toplama, görevler.",
-  "lang": "tr",
-  "dir": "ltr",
-  "start_url": "./",
-  "scope": "./",
+  "background_color": "#ffffff",
+  "description": "VORTEX OFFROAD - tarayıcıda oynanan 3D arazi sürüş oyunu",
+  "dir": "auto",
   "display": "fullscreen",
-  "display_override": [
-    "fullscreen",
-    "standalone"
-  ],
+  "name": "Vortex Offroad",
   "orientation": "landscape",
-  "background_color": "#101820",
+  "scope": "/offroad-game/",
+  "short_name": "Vortex Offroad",
+  "start_url": "/offroad-game/",
   "theme_color": "#101820",
-  "categories": [
-    "games",
-    "entertainment"
-  ],
   "icons": [
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
+      "src": "https://mami-debug.github.io/offroad-game/icons/favicon-48.png",
       "type": "image/png",
-      "purpose": "any"
+      "sizes": "48x48",
+      "isSquare": true,
+      "isPng": true,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 48,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
     },
     {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "src": "https://mami-debug.github.io/offroad-game/icons/apple-touch-icon.png",
+      "isSquare": false,
+      "isPng": true,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 0,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
     }
-  ]
+  ],
+  "id": "/vortex-offroad/",
+  "lang": "tr"
 }
